@@ -1,0 +1,265 @@
+body {
+  margin: 0;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #102943;
+  background: #e4edf6;
+}
+
+.app {
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f7faff;
+}
+
+header {
+  padding: 18px;
+  background: #102943;
+  color: white;
+  text-align: center;
+  font-weight: 700;
+}
+
+main {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+@media (min-width: 500px) {
+  .app {
+    height: min(740px, calc(100dvh - 48px));
+    min-height: 0;
+    margin: 24px auto;
+    border-radius: 20px;
+    overflow: auto;
+  }
+}
+.grocery-header {
+  position: relative;
+  min-height: 44px;
+}
+
+.grocery-menu {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.grocery-menu summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  list-style: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.grocery-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.grocery-menu nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 190px;
+  background: #112940;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px #0003;
+}
+
+.grocery-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.grocery-menu a:hover,
+.grocery-menu a:focus-visible {
+  background: #234963;
+}
+.app > header,
+.grocery-menu nav {
+  background-color: #1556a0;
+  color: #fff;
+}
+
+#inicio::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: clamp(180px, 42vh, 320px);
+  margin-top: 12px;
+  background: url("./img/grocery-background.png") center / contain no-repeat;
+}
+.grocery-menu a img {
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+.grocery-app {
+  display: flex;
+  flex-direction: column;
+}
+
+.grocery-footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: auto;
+  background-color: #1556a0;
+}
+
+.grocery-footer a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.grocery-footer a:hover,
+.grocery-footer a:focus-visible {
+  background-color: #234963;
+}
+
+.grocery-footer img {
+  filter: brightness(0) invert(1);
+}
+.grocery-screen {
+  display: none;
+  padding: 24px;
+}
+
+.grocery-screen:target {
+  display: block;
+}
+
+.grocery-app:has(.grocery-screen:target) > #inicio {
+  display: none;
+}
+.acao-produto {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  vertical-align: middle;
+  color: #112940;
+  cursor: pointer;
+}
+
+.botao-com-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#confirmar-exclusao {
+  box-sizing: border-box;
+  max-width: calc(100% - 32px);
+  border: 1px solid #1556a0;
+  border-radius: 10px;
+  color: #112940;
+}
+#lista-produtos {
+  font-size: 15px;
+}
+.acoes-produto {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.acoes-produto img {
+  width: 16px;
+  height: 16px;
+}
+.linha-produto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.linha-produto > span {
+  overflow-wrap: anywhere;
+}
+
+.linha-produto .acoes-produto {
+  gap: 0;
+  margin: 0;
+}
+
+.linha-produto .acao-produto {
+  border: 0;
+  background: transparent;
+}
+
+.linha-produto .acao-produto img {
+  width: 14px;
+  height: 14px;
+}
+
+.tabela-produtos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-produtos th,
+.tabela-produtos td {
+  padding: 4px 3px;
+  border-bottom: 1px solid #dbe5ef;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabela-produtos td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.tabela-produtos td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.tabela-produtos th:last-child {
+  text-align: center;
+}
+
+.tabela-produtos .acoes-produto {
+  gap: 0;
+  margin: 0;
+}
+
+.tabela-produtos .acao-produto {
+  border: 0;
+  background: transparent;
+}
+
+.tabela-produtos .acao-produto img {
+  width: 14px;
+  height: 14px;
+}

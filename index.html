@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Grocery List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>Grocery List</header>
+      <main>
+        <h1>Sua lista de compras</h1>
+        <p>Organize os produtos e as quantidades antes de ir ao mercado.</p>
+        <button
+          type="button"
+          onclick="
+            const appWindow = window.open(
+              'grocery.html',
+              'grocery',
+              'popup,width=420,height=740',
+            );
+            if (!appWindow) {
+              window.location.href = 'grocery.html';
+            }
+          "
+        >
+          Abrir em janela compacta
+        </button>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Grocery List</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div class="app grocery-app">
+      <header class="grocery-header">
+        <details class="grocery-menu">
+          <summary aria-label="Menu do aplicativo">☰</summary>
+          <nav aria-label="Menu principal">
+            <a href="#inicio">
+              <img src="./img/house.svg" alt="" width="20" height="20" />
+              Início
+            </a>
+            <a href="#cadastro">
+              <img src="./img/list-plus.svg" alt="" width="20" height="20" />
+              Crie sua lista
+            </a>
+            <a href="#lista">
+              <img src="./img/pencil.svg" alt="" width="20" height="20" />
+              Editar lista
+            </a>
+            <a href="#sobre">
+              <img src="./img/info.svg" alt="" width="20" height="20" />
+              Sobre
+            </a>
+          </nav>
+        </details>
+        Grocery List
+      </header>
+      <main id="inicio">
+        <h1>Sua lista de compras</h1>
+        <p>Organize os produtos e as quantidades antes de ir ao mercado.</p>
+      </main>
+      <section
+        id="cadastro"
+        class="grocery-screen"
+        aria-labelledby="cadastro-titulo"
+      >
+        <h1 id="cadastro-titulo">Crie sua lista</h1>
+        <p>Adicione os produtos que você pretende comprar.</p>
+        <form id="form-cadastro">
+          <p>
+            <label for="produto-nome">Nome do produto</label><br />
+            <input
+              id="produto-nome"
+              name="nome"
+              type="text"
+              maxlength="120"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="produto-quantidade">Quantidade</label><br />
+            <input
+              id="produto-quantidade"
+              name="quantidade"
+              type="number"
+              min="0.001"
+              step="0.001"
+              value="1"
+            />
+          </p>
+
+          <p>
+            <label for="produto-unidade">Unidade (opcional)</label><br />
+            <select id="produto-unidade" name="unidade">
+              <option value="">Selecione</option>
+              <option value="und">und — unidade</option>
+              <option value="kg">kg — quilograma</option>
+              <option value="lt">lt — litro</option>
+              <option value="pct">pct — pacote</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="produto-preco"
+              >Preço por unidade escolhida (opcional)</label
+            ><br />
+            <input
+              id="produto-preco"
+              name="preco"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="0,00"
+            />
+          </p>
+
+          <button type="submit" disabled>Salvar produto</button>
+          <p id="cadastro-status" role="status"></p>
+        </form>
+      </section>
+      <section id="lista" class="grocery-screen" aria-labelledby="lista-titulo">
+        <h1 id="lista-titulo">Minha lista de compras</h1>
+        <p id="lista-vazia">Sua lista está vazia.</p>
+
+        <table class="tabela-produtos" aria-labelledby="lista-titulo">
+          <thead>
+            <tr>
+              <th scope="col">Ord.</th>
+              <th scope="col">Produto</th>
+              <th scope="col">Qtd.</th>
+              <th scope="col">Unid.</th>
+              <th scope="col">Total</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-produtos"></tbody>
+        </table>
+      </section>
+
+      <section id="sobre" class="grocery-screen" aria-labelledby="sobre-titulo">
+        <h1 id="sobre-titulo">Sobre o aplicativo</h1>
+
+        <p>
+          O The Grocery List é um aplicativo web para quem planeja e faz compras
+          de supermercado. Ele permite cadastrar, consultar, editar e excluir
+          produtos, com confirmação antes da exclusão. Ao informar o preço
+          unitário, o aplicativo calcula o total do item.
+        </p>
+
+        <h2>Uso de inteligência artificial</h2>
+        <p>
+          O ChatGPT, da OpenAI, com o modelo GPT-6, foi utilizado como apoio na
+          elaboração e revisão de trechos do código, na explicação das etapas de
+          desenvolvimento e no diagnóstico de erros. O aluno integrou o código
+          ao projeto e testou as quatro operações no Chrome com Flask e
+          PostgreSQL (OpenAI, 2026).
+        </p>
+
+        <h2>Referência</h2>
+        <p>
+          OPENAI. <strong>ChatGPT: modelo GPT-6</strong>. [Ferramenta de
+          inteligência artificial generativa]. Disponível em:
+          <a href="https://chatgpt.com/">https://chatgpt.com/</a>. Acesso em: 28
+          nov. 2026.
+        </p>
+      </section>
+
+      <section
+        id="edicao"
+        class="grocery-screen"
+        aria-labelledby="edicao-titulo"
+      >
+        <h1 id="edicao-titulo">Editar produto</h1>
+        <form id="form-edicao">
+          <p>
+            <label
+              >Nome do produto<br />
+              <input name="nome" maxlength="120" required />
+            </label>
+          </p>
+          <p>
+            <label
+              >Quantidade<br />
+              <input name="quantidade" type="number" min="0.001" step="0.001" />
+            </label>
+          </p>
+          <p>
+            <label
+              >Unidade (opcional)<br />
+              <select name="unidade">
+                <option value="">Selecione</option>
+                <option value="und">und — unidade</option>
+                <option value="kg">kg — quilograma</option>
+                <option value="lt">lt — litro</option>
+                <option value="pct">pct — pacote</option>
+              </select>
+            </label>
+          </p>
+          <p>
+            <label
+              >Preço por unidade escolhida (opcional)<br />
+              <input name="preco" type="number" min="0" step="0.01" />
+            </label>
+          </p>
+          <p>
+            <label
+              >Data da compra (opcional)<br />
+              <input name="data_compra" type="date" />
+            </label>
+          </p>
+          <button class="botao-com-icone" type="submit" disabled>
+            <img src="./img/check.svg" alt="" width="20" height="20" /> Salvar
+            alterações
+          </button>
+          <a class="botao-com-icone" href="#lista">
+            <img src="./img/x.svg" alt="" width="20" height="20" /> Cancelar
+          </a>
+          <p id="edicao-status" role="status"></p>
+        </form>
+      </section>
+
+      <nav class="grocery-footer" aria-label="Atalhos do rodapé">
+        <a href="#inicio">
+          <img src="./img/house.svg" alt="" width="20" height="20" />
+          Início
+        </a>
+        <a href="#cadastro">
+          <img src="./img/list-plus.svg" alt="" width="20" height="20" />
+          Crie sua lista
+        </a>
+        <a href="#lista">
+          <img src="./img/pencil.svg" alt="" width="20" height="20" />
+          Editar lista
+        </a>
+        <a href="#sobre">
+          <img src="./img/info.svg" alt="" width="20" height="20" />
+          Sobre
+        </a>
+      </nav>
+    </div>
+
+    <dialog
+      id="confirmar-exclusao"
+      aria-labelledby="exclusao-titulo"
+      aria-describedby="exclusao-mensagem"
+    >
+      <h2 id="exclusao-titulo">Excluir produto</h2>
+      <p id="exclusao-mensagem"></p>
+      <form method="dialog">
+        <button class="botao-com-icone" value="cancelar" autofocus>
+          <img src="./img/x.svg" alt="" width="20" height="20" /> Cancelar
+        </button>
+        <button class="botao-com-icone" value="excluir">
+          <img src="./img/check.svg" alt="" width="20" height="20" />Confirmar
+          exclusão
+        </button>
+      </form>
+    </dialog>
+    <script>
+      const menu = document.querySelector(".grocery-menu");
+
+      document.addEventListener("click", (event) => {
+        const clicouFora = !menu.contains(event.target);
+        const escolheuOpcao = event.target.closest(".grocery-menu a");
+
+        if (menu.open && (clicouFora || escolheuOpcao)) {
+          menu.open = false;
+        }
+      });
+
+      const formulario = document.querySelector("#form-cadastro");
+      const botaoSalvar = formulario.querySelector('button[type="submit"]');
+      const statusCadastro = document.querySelector("#cadastro-status");
+
+      formulario.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        botaoSalvar.disabled = true;
+        statusCadastro.textContent = "Salvando…";
+
+        try {
+          const resposta = await fetch("http://127.0.0.1:8000/api/produtos", {
+            method: "POST",
+            body: new FormData(formulario),
+          });
+          const dados = await resposta.json();
+
+          if (!resposta.ok) {
+            statusCadastro.textContent =
+              dados.erro || "Não foi possível salvar o produto.";
+            return;
+          }
+
+          formulario.reset();
+          statusCadastro.textContent = "Produto salvo com sucesso.";
+        } catch {
+          statusCadastro.textContent =
+            "Não foi possível obter a resposta do servidor.";
+        } finally {
+          botaoSalvar.disabled = false;
+        }
+      });
+
+      botaoSalvar.disabled = false;
+
+      const listaProdutos = document.querySelector("#lista-produtos");
+      const mensagemLista = document.querySelector("#lista-vazia");
+      const moeda = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+
+      function confirmarExclusao(nome) {
+        const caixa = document.querySelector("#confirmar-exclusao");
+        const mensagem = document.querySelector("#exclusao-mensagem");
+
+        mensagem.textContent = `Excluir ${nome} da lista?`;
+        caixa.returnValue = "";
+
+        return new Promise((resolve) => {
+          caixa.addEventListener(
+            "close",
+            () => {
+              resolve(caixa.returnValue === "excluir");
+            },
+            { once: true },
+          );
+
+          caixa.showModal();
+        });
+      }
+
+      async function carregarLista() {
+        if (window.location.hash !== "#lista") return;
+
+        listaProdutos.replaceChildren();
+        mensagemLista.textContent = "Carregando produtos…";
+
+        try {
+          const resposta = await fetch("http://127.0.0.1:8000/api/produtos");
+          if (!resposta.ok) throw new Error();
+
+          const produtos = await resposta.json();
+
+          for (const [posicao, produto] of produtos.entries()) {
+            const item = document.createElement("tr");
+            const valores = [
+              posicao + 1,
+              produto.nome,
+              Number(produto.quantidade).toLocaleString("pt-BR"),
+              produto.unidade || "—",
+              produto.total === null ? "—" : moeda.format(produto.total),
+            ];
+
+            for (const valor of valores) {
+              item.insertCell().textContent = valor;
+            }
+
+            const botaoEditar = document.createElement("button");
+            botaoEditar.type = "button";
+            botaoEditar.className = "acao-produto";
+            botaoEditar.setAttribute("aria-label", `Editar ${produto.nome}`);
+            botaoEditar.innerHTML =
+              '<img src="./img/pencil.svg" alt="" width="20" height="20" />';
+            botaoEditar.addEventListener("click", () => abrirEdicao(produto));
+
+            const botaoExcluir = document.createElement("button");
+            botaoExcluir.type = "button";
+            botaoExcluir.className = "acao-produto";
+            botaoExcluir.setAttribute("aria-label", `Excluir ${produto.nome}`);
+            botaoExcluir.innerHTML = botaoExcluir.innerHTML =
+              '<img src="./img/trash.svg" alt="" width="20" height="20" />';
+
+            botaoExcluir.addEventListener("click", async () => {
+              if (!(await confirmarExclusao(produto.nome))) return;
+
+              botaoExcluir.disabled = true;
+
+              try {
+                const resposta = await fetch(
+                  `http://127.0.0.1:8000/api/produtos/${produto.id}`,
+                  { method: "DELETE" },
+                );
+
+                if (!resposta.ok) throw new Error();
+                await carregarLista();
+              } catch {
+                mensagemLista.textContent =
+                  "Não foi possível excluir o produto.";
+              } finally {
+                botaoExcluir.disabled = false;
+              }
+            });
+
+            const acoes = document.createElement("div");
+            acoes.className = "acoes-produto";
+            acoes.append(botaoEditar, botaoExcluir);
+
+            item.insertCell().append(acoes);
+
+            listaProdutos.append(item);
+          }
+
+          mensagemLista.textContent = produtos.length
+            ? ""
+            : "Sua lista está vazia.";
+        } catch {
+          mensagemLista.textContent = "Não foi possível carregar a lista.";
+        }
+      }
+      const formEdicao = document.querySelector("#form-edicao");
+      const botaoSalvarEdicao = formEdicao.querySelector(
+        'button[type="submit"]',
+      );
+      const statusEdicao = document.querySelector("#edicao-status");
+      let produtoEmEdicao = null;
+
+      function abrirEdicao(produto) {
+        produtoEmEdicao = produto.id;
+
+        for (const campo of [
+          "nome",
+          "quantidade",
+          "unidade",
+          "preco",
+          "data_compra",
+        ]) {
+          formEdicao.elements.namedItem(campo).value = produto[campo] ?? "";
+        }
+
+        statusEdicao.textContent = "";
+        botaoSalvarEdicao.disabled = false;
+        window.location.hash = "#edicao";
+      }
+
+      formEdicao.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (produtoEmEdicao === null) return;
+
+        botaoSalvarEdicao.disabled = true;
+        statusEdicao.textContent = "Salvando…";
+
+        try {
+          const resposta = await fetch(
+            `http://127.0.0.1:8000/api/produtos/${produtoEmEdicao}`,
+            { method: "PUT", body: new FormData(formEdicao) },
+          );
+
+          if (!resposta.ok) {
+            const dados = await resposta.json();
+            statusEdicao.textContent = dados.erro || "Não foi possível salvar.";
+            return;
+          }
+
+          window.location.hash = "#lista";
+        } catch {
+          statusEdicao.textContent = "Não foi possível salvar as alterações.";
+        } finally {
+          botaoSalvarEdicao.disabled = false;
+        }
+      });
+
+      window.addEventListener("hashchange", carregarLista);
+      carregarLista();
+    </script>
+  </body>
+</html>
