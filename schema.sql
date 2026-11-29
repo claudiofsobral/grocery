@@ -1,3 +1,4 @@
+
 CREATE TABLE IF NOT EXISTS public.produtos (
 	id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	nome varchar(120) NOT NULL CHECK (btrim(nome) <> ''),
