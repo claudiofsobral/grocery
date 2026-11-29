@@ -236,6 +236,12 @@
       </form>
     </dialog>
     <script>
+      const apiBase = ["localhost", "127.0.0.1"].includes(
+        window.location.hostname,
+      )
+        ? "http://127.0.0.1:8000"
+        : "https://grocery-4bd6.onrender.com";
+
       const menu = document.querySelector(".grocery-menu");
 
       document.addEventListener("click", (event) => {
@@ -257,7 +263,7 @@
         statusCadastro.textContent = "Salvando…";
 
         try {
-          const resposta = await fetch("http://127.0.0.1:8000/api/produtos", {
+          const resposta = await fetch(apiBase + "/api/produtos", {
             method: "POST",
             body: new FormData(formulario),
           });
@@ -315,7 +321,7 @@
         mensagemLista.textContent = "Carregando produtos…";
 
         try {
-          const resposta = await fetch("http://127.0.0.1:8000/api/produtos");
+          const resposta = await fetch(`${apiBase}/api/produtos`);
           if (!resposta.ok) throw new Error();
 
           const produtos = await resposta.json();
@@ -356,7 +362,7 @@
 
               try {
                 const resposta = await fetch(
-                  `http://127.0.0.1:8000/api/produtos/${produto.id}`,
+                  `${apiBase}/api/produtos/${produto.id}`,
                   { method: "DELETE" },
                 );
 
@@ -420,7 +426,7 @@
 
         try {
           const resposta = await fetch(
-            `http://127.0.0.1:8000/api/produtos/${produtoEmEdicao}`,
+            apiBase + "/api/produtos/" + produtoEmEdicao,
             { method: "PUT", body: new FormData(formEdicao) },
           );
 
