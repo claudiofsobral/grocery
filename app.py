@@ -1,3 +1,4 @@
+import os
 import psycopg
 from flask import Flask, jsonify, request
 
@@ -5,6 +6,11 @@ app = Flask(__name__)
 
 
 def conectar_banco():
+    database_url = os.environ.get("DATABASE_URL")
+
+    if database_url:
+        return psycopg.connect(database_url)
+
     return psycopg.connect(
         host="localhost",
         port=5432,
@@ -45,13 +51,19 @@ def cadastrar_produto():
 
 
 @app.after_request
-def permitir_live_server(resposta):
-    if request.headers.get("Origin") == "http://127.0.0.1:5500":
-        resposta.headers["Access-Control-Allow-Origin"] = "http://127.0.0.1:5500"
-        resposta.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, OPTIONS"
+def permitir_origens_do_app(resposta):
+    origem = request.headers.get("Origin")
+
+    if origem in (
+        "http://127.0.0.1:5500",
+        "https://claudiofsobral.github.io",
+    ):
+        resposta.headers["Access-Control-Allow-Origin"] = origem
         resposta.headers["Access-Control-Allow-Methods"] = (
             "GET, POST, PUT, DELETE, OPTIONS"
         )
+
+    resposta.vary.add("Origin")
     return resposta
 
 
